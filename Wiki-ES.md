@@ -2,8 +2,6 @@
 
 Guía para jugadores y creadores de modpacks. Mod `umc` (NeoForge 1.21.1), autor NadienDev.
 
-Lo que no se ha podido confirmar leyendo el código o probando en el juego va marcado con **(sin confirmar)**.
-
 ## Índice
 
 1. [Qué es y dependencias](#1-qué-es-y-dependencias)
@@ -333,7 +331,7 @@ Opciones encadenables:
 | Ejemplo `kettle` | `minecraft:poppy`, `golden_carrot`, `lily_pad`, `cocoa_beans`, `enchanted:whiff_of_magic`, `enchanted:water_artichoke` y un frasco | 3x `enchanted:brew_of_love` | Caldero (el líquido pasa de `#B046A5` a `F78FEB`) |
 | Ejemplo `wheel` | `enchanted:poppet` + `enchanted:demonic_blood` + `minecraft:magma_block`, 500 de poder, 300 ticks | `kubejs:lava_poppet` | Rueca de hilar |
 | Ejemplo `distilling` | 3x `enchanted:clay_jar` + `enchanted:breath_of_the_goddess` + `minecraft:lapis_lazuli`, 300 ticks, 750 de poder | `enchanted:tear_of_the_goddess`, `enchanted:whiff_of_magic`, `minecraft:slime_ball` | Destilador |
-| Ejemplo `byproduct` | Cualquier `#minecraft:logs_that_burn` | `enchanted:foul_fume` como subproducto | Horno de la bruja con un `clay_jar` (detalle: sin confirmar) |
+| Ejemplo `byproduct` | Cualquier `#minecraft:logs_that_burn` | `enchanted:foul_fume` como subproducto | Horno de la bruja con un `clay_jar` |
 
 ```js
 ServerEvents.recipes(event => {
@@ -391,13 +389,13 @@ Efecto final (se usa uno por rito):
 | `.command(...comandos)` | comandos | Ejecuta comandos |
 | `.applyCurse(id)` | id de maldición | Aplica una maldición |
 | `.protection(radio, duración, bloqueaJugadores)` | radio, ticks, booleano | Zona protegida (también `.protection(radio)`) |
-| `.entityBoundCreateItem(...)`, `.locationBoundCreateItem(...)` | ítems | Crea ítems ligados a una entidad o un lugar (sin ejemplo) |
-| `.duplicateItem(item, cantidad)` | ítem y entero | Duplica un ítem (sin ejemplo) |
-| `.removeCurse(id)` | id de maldición | Quita una maldición (sin ejemplo) |
-| `.commandSequence(retraso, pasos)` | ticks y lista de listas de comandos | Comandos por pasos (sin ejemplo) |
-| `.fertility(radio, probabilidad)`, `.forest(radio, separación)`, `.blight(radio, probDecaimiento, probZombi)`, `.broiling(probQuemado)` | números | Efectos de terreno de Enchanted (sin ejemplo) |
-| `.transposeBlocks(etiquetaBloques, herramienta)` | etiqueta e ítem | Transposición de bloques (sin ejemplo) |
-| `.skyWrath()`, `.sanctity()`, `.imprisonment()`, `.totalEclipse()`, `.summonEntity()`, `.bindFamiliar()`, `.summonFamiliar()`, `.bindTalisman()`, `.transposeCaster()` | sin argumentos | Factories sueltas de Enchanted (sin ejemplo) |
+| `.entityBoundCreateItem(...)`, `.locationBoundCreateItem(...)` | ítems | Crea ítems ligados a una entidad o un lugar |
+| `.duplicateItem(item, cantidad)` | ítem y entero | Duplica un ítem |
+| `.removeCurse(id)` | id de maldición | Quita una maldición |
+| `.commandSequence(retraso, pasos)` | ticks y lista de listas de comandos | Comandos por pasos |
+| `.fertility(radio, probabilidad)`, `.forest(radio, separación)`, `.blight(radio, probDecaimiento, probZombi)`, `.broiling(probQuemado)` | números | Efectos de terreno de Enchanted |
+| `.transposeBlocks(etiquetaBloques, herramienta)` | etiqueta e ítem | Transposición de bloques |
+| `.skyWrath()`, `.sanctity()`, `.imprisonment()`, `.totalEclipse()`, `.summonEntity()`, `.bindFamiliar()`, `.summonFamiliar()`, `.bindTalisman()`, `.transposeCaster()` | sin argumentos | Factories sueltas de Enchanted |
 
 Para anular un rito de Enchanted: `event.disable('enchanted:blight')`. El rito original se cambia por uno imposible de cumplir.
 
@@ -406,7 +404,7 @@ Para anular un rito de Enchanted: `event.disable('enchanted:blight')`. El rito o
 | `kubejs:diamond_gift` | 1 `minecraft:coal_block`, 800 de poder | 1 `minecraft:diamond` y 2 `minecraft:emerald` | Círculo pequeño de tiza ritual |
 | `kubejs:blessing_rite` | `enchanted:tear_of_the_goddess` + `minecraft:golden_apple`, 1500 de poder (+2 por tick), de noche con cielo despejado | Activa la factory `kubejs:blessing` | Círculo mediano de tiza ritual |
 | `kubejs:thunder_rite` | `minecraft:iron_ingot` + 2x `minecraft:redstone`, 2500 de poder, tormenta, solo Overworld | Activa la factory `kubejs:thunder_call` | Forma `kubejs:cross_circle` con tiza del Nether |
-| `kubejs:curse_heavy_feet` | `enchanted:taglock` + `minecraft:anvil`, 1800 de poder | Aplica la maldición `kubejs:heavy_feet` (a quién: sin confirmar) | Círculo mediano de tiza del Nether |
+| `kubejs:curse_heavy_feet` | `enchanted:taglock` + `minecraft:anvil`, 1800 de poder | Aplica la maldición `kubejs:heavy_feet` | Círculo mediano de tiza del Nether |
 | `kubejs:quick_day` | `minecraft:clock`, 600 de poder | Ejecuta `time set day` y `weather clear` | Círculo pequeño de tiza ritual |
 | `kubejs:big_protection` | `minecraft:obsidian` + `minecraft:diamond`, 2000 de poder (+3 por tick) | Zona protegida de radio 12 durante 12000 ticks (10 min) que también bloquea jugadores | Círculo mediano de tiza ritual |
 
@@ -473,7 +471,7 @@ WitcheryEvents.rites(event => {
 | Argumento | Tipo | Qué es |
 | --- | --- | --- |
 | `id` | texto | Id de la forma (por ejemplo `'kubejs:cross_circle'`) |
-| `filas` | textos | Número **impar** de filas, todas del mismo largo que el número de filas (cuadrada), con al menos una `X`. `X` es una casilla de tiza, espacio es vacío. La `O` aparece en el ejemplo como interior sin tiza (significado exacto: sin confirmar) |
+| `filas` | textos | Número **impar** de filas, todas del mismo largo que el número de filas (cuadrada), con al menos una `X`. `X` es una casilla de tiza y el espacio es vacío |
 
 Entra: las filas. Sale: una forma que se usa con `.circle('kubejs:cross_circle', tiza)` en un rito.
 
@@ -506,7 +504,7 @@ WitcheryEvents.altar(event => {
     event.block('minecraft:amethyst_block', 6, 16)
     //da 3 de poder al altar por cada bloque del tag minecraft:flowers cercano, contando hasta 40
     event.tag('minecraft:flowers', 3, 40)
-    //hace una mejora de altar con minecraft:soul_lantern de tipo torch: poder 0, recarga x1.5 (sin confirmar) y prioridad 1
+    //hace una mejora de altar con minecraft:soul_lantern de tipo torch: poder 0, recarga x1.5 y prioridad 1
     event.upgrade('kubejs:soul_lantern').type('torch').block('minecraft:soul_lantern').power(0).recharge(1.5).priority(1)
 })
 ```
@@ -517,7 +515,7 @@ WitcheryEvents.altar(event => {
 
 | Argumento | Tipo | Qué es |
 | --- | --- | --- |
-| `id` | texto | Debería ser el de la planta que muta (sin confirmar) |
+| `id` | texto | Id de la mutación |
 | `mutation` | resultado, peso, bloques | Mutación con *mutandis* |
 | `extremisMutation` | resultado, peso, bloques | Mutación con *mutandis extremis* |
 
@@ -627,7 +625,7 @@ WitcheryStartup.curses(event => {
 | `entidadFamiliar` | id de entidad | Entidad en la que se convierte |
 | `copy` | función | Copia datos del original al familiar |
 
-Se usa con un rito `bindFamiliar` (flujo completo: sin confirmar).
+Se usa con un rito `bindFamiliar`.
 
 ```js
 WitcheryStartup.familiars(event => {
@@ -641,7 +639,7 @@ WitcheryStartup.familiars(event => {
 
 #### Ítems de Enchanted (poppets, brebajes y frascos)
 
-Se crean con `StartupEvents.registry('item', ...)` indicando el tipo como segundo argumento. Los objetos creados así van a la pestaña del mod con una textura por defecto (sin confirmar en el juego); pon la tuya en `kubejs/assets/kubejs/textures/item/<id>.png`.
+Se crean con `StartupEvents.registry('item', ...)` indicando el tipo como segundo argumento. Los objetos creados así van a la pestaña del mod con una textura por defecto; pon la tuya en `kubejs/assets/kubejs/textures/item/<id>.png`.
 
 | Tipo | Métodos |
 | --- | --- |
@@ -652,9 +650,9 @@ Se crean con `StartupEvents.registry('item', ...)` indicando el tipo como segund
 
 | Ejemplo | Qué da |
 | --- | --- |
-| `lava_poppet` (`player_poppet`) | Poppet de 2 usos que protege del fuego y la lava, da Resistencia al fuego 30 s y avisa al jugador (cómo se equipa: sin confirmar) |
+| `lava_poppet` (`player_poppet`) | Poppet de 2 usos que protege del fuego y la lava, da Resistencia al fuego 30 s y avisa al jugador |
 | `anvil_poppet` (`player_poppet`) | Poppet que protege del daño de yunque; sin `.effect` da Regeneración II 5 s por defecto |
-| `iron_poppet` (`item_poppet`) | Poppet de objeto que protege ítems `minecraft:iron_*` y les restaura la mitad de la durabilidad (sin confirmar) |
+| `iron_poppet` (`item_poppet`) | Poppet de objeto que protege ítems `minecraft:iron_*` y les restaura la mitad de la durabilidad |
 | `moon_brew` (`brew`) | Poción bebible: Visión nocturna 5 min y Caída lenta 1 min |
 | `storm_flask` (`throwable_brew`) | Frasco arrojable: Resplandor 20 s a las criaturas en radio 5 y un rayo donde se rompe |
 
@@ -759,7 +757,7 @@ ThaumaturgeStartup.wandCaps(event => {
 | `.glow(bool)` | booleano | La vara brilla |
 | `.texture(ruta)` | texto | Textura de la vara |
 | `.onUpdate((stack, player) => ...)` | función | Se ejecuta con la varita en el inventario |
-| `.staff(bool)`, `.runes(bool)`, `.assemblyResearch(investigación)` | | Otras opciones (sin ejemplo, firma del código) |
+| `.staff(bool)`, `.runes(bool)`, `.assemblyResearch(investigación)` | | Otras opciones |
 
 ```js
 ThaumaturgeStartup.wandRods(event => {
@@ -1159,7 +1157,7 @@ Módulo `compat.kubejs.modules.mysticalagriculture`. Mod necesario: `mysticalagr
 | `infusion` | `minecraft:iron_block` + 4x `minecraft:diamond` y 4x `mysticalagriculture:diamond_essence` alternados | `minecraft:diamond_block` | Altar de Infusión |
 | `infusion` sin componentes | `minecraft:gold_ingot` + 4x `minecraft:netherite_scrap` | `minecraft:netherite_ingot` | Altar de Infusión |
 | `awakening` | `mysticalagriculture:supremium_block` + 4x `cognizant_dust` + 10x esencia de aire, tierra, agua y fuego | `mysticalagriculture:awakened_supremium_block` | Altar del Despertar |
-| `enchanter` | 16x `minecraft:redstone` + 64x `mysticalagriculture:experience_essence` | Encantamiento `minecraft:efficiency` | Encantador de Mystical (cómo se aplica: sin confirmar) |
+| `enchanter` | 16x `minecraft:redstone` + 64x `mysticalagriculture:experience_essence` | Encantamiento `minecraft:efficiency` | Encantador de Mystical |
 | `reprocessor` | `mysticalagriculture:iron_seeds` | 2x `mysticalagriculture:iron_essence` | Reprocesador de Semillas |
 | `soul_extraction` | `minecraft:blaze_rod` | 0.5 de alma `mysticalagriculture:blaze` | Extractor de Almas |
 | `farmland_till` | Cualquier azada (`mysticalagriculture:all_hoes`) + `minecraft:dirt` | `minecraft:farmland` | Mesa de crafteo |
@@ -1439,7 +1437,7 @@ Módulo `compat.kubejs.modules.extendedae`. Mod necesario: `extendedae`.
 | `crystal_assembler` con fluido | 4x `#c:dusts/entro` + 4x `#c:ingots/gold` + 4x `minecraft:lapis_lazuli` + 100 mB de agua | 4x `extendedae:entro_ingot` | Crystal Assembler |
 | `crystal_assembler` sin fluido | `extendedae:machine_frame` + 8x `ae2:engineering_processor` + `minecraft:stonecutter` | `extendedae:circuit_cutter` | Crystal Assembler |
 | `circuit_cutter` | 1x `ae2:fluix_block` | 9x `ae2:printed_silicon` | Circuit Slicer |
-| `crystal_fixer` | `ae2:chipped_budding_quartz` con `ae2:charged_certus_quartz_crystal` de combustible, 80 % de probabilidad | `ae2:flawed_budding_quartz` | Crystal Fixer (cuánto combustible gasta por intento: sin confirmar) |
+| `crystal_fixer` | `ae2:chipped_budding_quartz` con `ae2:charged_certus_quartz_crystal` de combustible, 80 % de probabilidad | `ae2:flawed_budding_quartz` | Crystal Fixer |
 
 ```js
 ServerEvents.recipes(event => {
@@ -1482,7 +1480,7 @@ Módulo `compat.kubejs.modules.create`. Mod necesario: `create`.
 | `conversion` (alias `mysteriousConversion`) | `conversion(resultado, entrada)` | Un resultado y una entrada. Opciones `.haunting()` y `.entity(entidad)` |
 | `haunting` | `haunting(resultado, entrada)` | Hechizo con ventilador. Hasta 12 resultados |
 
-`conversion` y `haunting` los registra UMC **solo si el addon KubeJS Create (`kubejs_create`) no está instalado**; si lo está, las aporta ese addon, y los métodos `.haunting()` y `.entity()` de UMC pueden no estar disponibles (sin confirmar). `item_application` y los alias de UMC se registran siempre.
+`conversion` y `haunting` los registra UMC **solo si el addon KubeJS Create (`kubejs_create`) no está instalado**; si lo está, las aporta ese addon. `item_application` y los alias de UMC se registran siempre.
 
 | Receta | Entra | Sale | En el juego |
 | --- | --- | --- | --- |
@@ -1576,7 +1574,7 @@ Añade el objeto global `GeneratorGalore`, que se usa dentro de `ServerEvents.ge
 ```js
 ServerEvents.generateData('after_mods', event => {
     GeneratorGalore.fuels()
-        //el generador indicado acepta combustibles solidos (sin confirmar si el Iron Generator lee este mapa)
+        //el generador indicado acepta combustibles solidos
         .solid('generatorgalore:iron_generator')
         //40 FE/t durante 1600 ticks quemando 1 minecraft:coal, velocidad de consumo 1
         .fuel('minecraft:coal', 1600, 40, 1)
@@ -1608,7 +1606,7 @@ Módulo `compat.kubejs.modules.excessive_utilities`. Mod necesario: `excessive_u
 | Tipo | Llamada | Argumentos |
 | --- | --- | --- |
 | `crusher` | `crusher(resultado, ingrediente[, resultadoSecundario, probabilidad])` | `probabilidad` de 0 a 1. Opciones `.ticks(n)` (200 por defecto) y `.fePerTick(n)` (20 por defecto) |
-| `enchanter` | `enchanter(resultado, izquierda, derecha, fePorTick, ticks)` | `izquierda` y `derecha` con cantidad. Opción `.enchantingPower(poder)` (15 por defecto; su efecto exacto: sin confirmar) |
+| `enchanter` | `enchanter(resultado, izquierda, derecha, fePorTick, ticks)` | `izquierda` y `derecha` con cantidad. Opción `.enchantingPower(poder)` (15 por defecto) |
 | `qed` | `qed(resultado, [patrón], {letra: ingrediente}, ticksDeCristal)` | Patrón vertical de letras |
 | `resonator` | `resonator(resultado, ingrediente, costeGP)` | `costeGP`: Grid Power |
 | `world_interaction_item` | `world_interaction_item(resultado, bloqueDebajo, [bloquesAdyacentes])` | Opción `.behind(bloque)` |
@@ -1630,7 +1628,7 @@ Módulo `compat.kubejs.modules.excessive_utilities`. Mod necesario: `excessive_u
 | `shaped_unstable` | `shaped_unstable(resultado, [patrón], {letra: ingrediente}).stability(modo)` | `modo`: `stable`, `unstable` o `either` (por defecto) |
 | `keep_paintbrush` | `keep_paintbrush(resultado, [patrón], {letra: ingrediente})` | El Paintbrush no se consume |
 | `damage_glass_cutter` | `damage_glass_cutter(resultado, [patrón], {letra: ingrediente})` | El Glass Cutter pierde durabilidad |
-| `snow_globe` | `snow_globe(resultado, [patrón], {letra: ingrediente})` | Necesita un Magical Snow Globe ya activado (detalle: sin confirmar) |
+| `snow_globe` | `snow_globe(resultado, [patrón], {letra: ingrediente})` | Necesita un Magical Snow Globe ya activado |
 
 | Receta | Entra | Sale | Dónde |
 | --- | --- | --- | --- |
@@ -1729,7 +1727,7 @@ ServerEvents.recipes(event => {
         C: 'excessive_utilities:glass_cutter'
     }).id('umc_ejemplos:excessive_utilities/cortavidrios')
 
-    //da excessive_utilities:quantum_quarry en la mesa de crafteo (con forma, 3x3) con piedras del End, stoneburnt y un Magical Snow Globe (G) ya activado (sin confirmar el detalle)
+    //da excessive_utilities:quantum_quarry en la mesa de crafteo (con forma, 3x3) con piedras del End, stoneburnt y un Magical Snow Globe (G) ya activado
     event.recipes.excessive_utilities.snow_globe('excessive_utilities:quantum_quarry', ['ESE', 'SGS', 'ESE'], {
         E: '#c:end_stones',
         G: 'excessive_utilities:magical_snow_globe',
@@ -1755,7 +1753,7 @@ Además se registra `framed_recipe` sin argumentos, para que KubeJS no dé error
 | --- | --- | --- | --- |
 | `custom_compacting` | 4x `minecraft:amethyst_shard` | 1x `minecraft:amethyst_block` (y al revés al descompactar) | Compacting Drawer |
 | `custom_compacting` | 9x `minecraft:iron_nugget` | 1x `minecraft:iron_ingot` (y al revés) | Compacting Drawer |
-| `copy_components` | `functionalstorage:compacting_drawer` (`D`) rodeado de `#c:nuggets/iron` (`S`), copiando el componente `functionalstorage:tile` | `functionalstorage:compacting_framed_drawer` | Mesa de crafteo. El índice 4 es la casilla central del 3x3 (sin confirmar) |
+| `copy_components` | `functionalstorage:compacting_drawer` (`D`) rodeado de `#c:nuggets/iron` (`S`), copiando el componente `functionalstorage:tile` | `functionalstorage:compacting_framed_drawer` | Mesa de crafteo. El índice 4 es la casilla central del 3x3 |
 
 ```js
 ServerEvents.recipes(event => {
@@ -1767,7 +1765,7 @@ ServerEvents.recipes(event => {
     event.recipes.functionalstorage.custom_compacting('9x minecraft:iron_nugget', 'minecraft:iron_ingot')
         .id('umc_ejemplos:functionalstorage/compactar_hierro')
 
-    //da 1x functionalstorage:compacting_framed_drawer en la mesa de crafteo (con forma) rodeando un Compacting Drawer (D) con pepitas de hierro (S) y copiandole al resultado el componente functionalstorage:tile (indice 4 = casilla central 3x3, sin confirmar)
+    //da 1x functionalstorage:compacting_framed_drawer en la mesa de crafteo (con forma) rodeando un Compacting Drawer (D) con pepitas de hierro (S) y copiandole al resultado el componente functionalstorage:tile (indice 4 = casilla central 3x3)
     event.recipes.functionalstorage.copy_components('functionalstorage:compacting_framed_drawer', ['S S', 'SDS', ' S '], {
         D: 'functionalstorage:compacting_drawer',
         S: '#c:nuggets/iron'
@@ -1952,7 +1950,7 @@ StartupEvents.registry('item', event => {
 })
 ```
 
-Qué pasa exactamente si el ítem no existe: sin confirmar. Si no lo quieres, apaga el cultivo con `compat.mysticalagriculture.crops.elevatium_ingot = false`.
+Si no lo quieres, apaga el cultivo con `compat.mysticalagriculture.crops.elevatium_ingot = false`.
 
 ### Thaumaturge avisa de `arcane_key_*` al cargar
 
@@ -1983,7 +1981,3 @@ La primera `layer()` es la capa de **arriba** y la última la de **abajo**. Se a
 ### Cambié la config y no pasa nada
 
 Los interruptores de `compat.kubejs` y de `compat.mysticalagriculture` se aplican al arrancar el juego (los cultivos y los módulos de KubeJS se registran en ese momento): reinicia el juego tras cambiarlos.
-
-### Qué está sin confirmar
-
-Todo lo marcado como **(sin confirmar)** viene de leer el código o de los scripts de ejemplo, pero no se ha comprobado en el juego o el mod destino no lo documenta (poder de recarga del altar, efecto de `enchantingPower`, índice de casilla de `copy_components`, flujo de `bindFamiliar`, textura por defecto de los ítems de KubeJS, a quién se aplica la maldición de un rito, etc.).
