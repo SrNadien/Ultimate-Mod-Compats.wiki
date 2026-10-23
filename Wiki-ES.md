@@ -268,8 +268,8 @@ Todo este apartado necesita **KubeJS** (2101.7.2 o superior para 1.21.1) y el mo
 
 | Carpeta | Se carga | Para qué se usa aquí |
 | --- | --- | --- |
-| `kubejs/startup_scripts/` | Al arrancar el juego (hay que reiniciar para ver cambios) | `WitcheryStartup.*`, `ThaumaturgeStartup.*`, `StartupEvents.registry('item', ...)` |
-| `kubejs/server_scripts/` | Al entrar al mundo y con `/reload` | `ServerEvents.recipes`, `WitcheryEvents.*`, `ThaumaturgeEvents.*`, `MysticalEvents.recipes`, `ServerEvents.generateData` |
+| `kubejs/startup_scripts/` | Al arrancar el juego (hay que reiniciar para ver cambios) | `EnchantedStartup.*`, `ThaumaturgeStartup.*`, `StartupEvents.registry('item', ...)` |
+| `kubejs/server_scripts/` | Al entrar al mundo y con `/reload` | `ServerEvents.recipes`, `EnchantedEvents.*`, `ThaumaturgeEvents.*`, `MysticalEvents.recipes`, `ServerEvents.generateData` |
 | `kubejs/client_scripts/` | Al cargar recursos en el cliente | `ClientEvents.lang` |
 
 ### Convenciones comunes
@@ -291,13 +291,13 @@ Qué añade:
 | Qué | Dónde se escribe | Para qué |
 | --- | --- | --- |
 | `event.recipes.enchanted.kettle / wheel / distilling / byproduct` | `ServerEvents.recipes` | Recetas del caldero, la rueca, el destilador y el subproducto del horno |
-| `WitcheryEvents.rites` | server | Ritos de círculo mágico nuevos y desactivar ritos |
-| `WitcheryEvents.shapes` | server | Formas de círculo nuevas |
-| `WitcheryEvents.altar` | server | Fuentes de poder y mejoras del altar |
-| `WitcheryEvents.mutagens` | server | Mutaciones de plantas (mutandis) |
-| `WitcheryStartup.riteFactories` | startup | Ritos con código JS propio |
-| `WitcheryStartup.curses` | startup | Maldiciones nuevas |
-| `WitcheryStartup.familiars` | startup | Familiares nuevos |
+| `EnchantedEvents.rites` | server | Ritos de círculo mágico nuevos y desactivar ritos |
+| `EnchantedEvents.shapes` | server | Formas de círculo nuevas |
+| `EnchantedEvents.altar` | server | Fuentes de poder y mejoras del altar |
+| `EnchantedEvents.mutagens` | server | Mutaciones de plantas (mutandis) |
+| `EnchantedStartup.riteFactories` | startup | Ritos con código JS propio |
+| `EnchantedStartup.curses` | startup | Maldiciones nuevas |
+| `EnchantedStartup.familiars` | startup | Familiares nuevos |
 | `StartupEvents.registry('item', ...)` con tipos `enchanted:*` | startup | Poppets, brebajes y frascos |
 
 Los ritos, formas, mutaciones y mejoras de altar se generan como datos al cargar el servidor.
@@ -361,7 +361,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-#### Ritos de círculo (`WitcheryEvents.rites`)
+#### Ritos de círculo (`EnchantedEvents.rites`)
 
 `event.create(id)` crea un rito y se le encadenan requisitos y un efecto final (la "factory"). **Todo rito necesita un efecto final**; si falta, el evento da error.
 
@@ -384,7 +384,7 @@ Efecto final (se usa uno por rito):
 
 | Método | Argumentos | Qué hace |
 | --- | --- | --- |
-| `.factory(id)` / `.factory(id, {parametros})` | id de factory y objeto de parámetros | Activa una factory de Enchanted o una tuya (`WitcheryStartup.riteFactories`) |
+| `.factory(id)` / `.factory(id, {parametros})` | id de factory y objeto de parámetros | Activa una factory de Enchanted o una tuya (`EnchantedStartup.riteFactories`) |
 | `.createItem(...stacks)` | ítems | Crea esos ítems |
 | `.command(...comandos)` | comandos | Ejecuta comandos |
 | `.applyCurse(id)` | id de maldición | Aplica una maldición |
@@ -409,7 +409,7 @@ Para anular un rito de Enchanted: `event.disable('enchanted:blight')`. El rito o
 | `kubejs:big_protection` | `minecraft:obsidian` + `minecraft:diamond`, 2000 de poder (+3 por tick) | Zona protegida de radio 12 durante 12000 ticks (10 min) que también bloquea jugadores | Círculo mediano de tiza ritual |
 
 ```js
-WitcheryEvents.rites(event => {
+EnchantedEvents.rites(event => {
     //hace un rito nocturno con cielo despejado: Tear of the Goddess + manzana dorada en circulo mediano de tiza ritual, gasta 1500 de poder (+2 por tick) y activa la factory kubejs:blessing
     event.create('kubejs:blessing_rite')
         .item('enchanted:tear_of_the_goddess')
@@ -464,7 +464,7 @@ WitcheryEvents.rites(event => {
 })
 ```
 
-#### Formas de círculo (`WitcheryEvents.shapes`)
+#### Formas de círculo (`EnchantedEvents.shapes`)
 
 `event.create(id).rows(...filas)`
 
@@ -476,7 +476,7 @@ WitcheryEvents.rites(event => {
 Entra: las filas. Sale: una forma que se usa con `.circle('kubejs:cross_circle', tiza)` en un rito.
 
 ```js
-WitcheryEvents.shapes(event => {
+EnchantedEvents.shapes(event => {
     //hace la forma kubejs:cross_circle, cuadrada de 7x7 (X = casilla de tiza, O = interior sin tiza, espacio = vacio)
     event.create('kubejs:cross_circle').rows(
         '  XXX  ',
@@ -490,7 +490,7 @@ WitcheryEvents.shapes(event => {
 })
 ```
 
-#### Altar (`WitcheryEvents.altar`)
+#### Altar (`EnchantedEvents.altar`)
 
 | Llamada | Argumentos | Qué hace |
 | --- | --- | --- |
@@ -499,7 +499,7 @@ WitcheryEvents.shapes(event => {
 | `event.upgrade(id).type(tipo).block(bloque).power(decimal).recharge(decimal).priority(int)` | ver ejemplo | Mejora de altar |
 
 ```js
-WitcheryEvents.altar(event => {
+EnchantedEvents.altar(event => {
     //da 6 de poder al altar por cada minecraft:amethyst_block cercano, contando hasta 16 bloques
     event.block('minecraft:amethyst_block', 6, 16)
     //da 3 de poder al altar por cada bloque del tag minecraft:flowers cercano, contando hasta 40
@@ -509,7 +509,7 @@ WitcheryEvents.altar(event => {
 })
 ```
 
-#### Mutaciones (`WitcheryEvents.mutagens`)
+#### Mutaciones (`EnchantedEvents.mutagens`)
 
 `event.create(id).mutation(resultado, peso, ...bloquesMutagenos).extremisMutation(resultado, peso, ...bloquesMutagenos)`
 
@@ -525,14 +525,14 @@ WitcheryEvents.altar(event => {
 | `minecraft:amethyst_block` alrededor, con mutandis extremis | `minecraft:budding_amethyst` (peso 2) |
 
 ```js
-WitcheryEvents.mutagens(event => {
+EnchantedEvents.mutagens(event => {
     event.create('kubejs:crystals')
         .mutation('minecraft:amethyst_block', 10, 'minecraft:stone', 'minecraft:deepslate')
         .extremisMutation('minecraft:budding_amethyst', 2, 'minecraft:amethyst_block')
 })
 ```
 
-#### Ritos con código (`WitcheryStartup.riteFactories`)
+#### Ritos con código (`EnchantedStartup.riteFactories`)
 
 `event.create(id).duration(ticks).output(...items).onStart(ctx => bool).onTick(ctx => bool).onStop(ctx => ...)`
 
@@ -547,7 +547,7 @@ WitcheryEvents.mutagens(event => {
 Contexto `ctx`: `caster`, `level`, `pos`, `ticks`, `data` (NBT propio del rito), `getString(clave, defecto)`, `getInt(clave, defecto)` (también `getDouble` y `getBoolean`), `particles(partícula, cantidad, dispersión)`, `drop(ítem)`, `runCommand(comando)`, `cancel()`. Los parámetros salen del segundo argumento de `.factory(id, {parametros})` del rito.
 
 ```js
-WitcheryStartup.riteFactories(event => {
+EnchantedStartup.riteFactories(event => {
     //hace un rito de 200 ticks que da Regeneracion al lanzador cada segundo, avisa por chat y declara como salida minecraft:golden_apple
     event.create('kubejs:blessing')
         .duration(200)
@@ -586,7 +586,7 @@ WitcheryStartup.riteFactories(event => {
 })
 ```
 
-#### Maldiciones (`WitcheryStartup.curses`)
+#### Maldiciones (`EnchantedStartup.curses`)
 
 `event.create(id).maxStrength(int).onInitialise(ctx => ...).onRemove(ctx => ...).tick(ctx => ...)`
 
@@ -600,7 +600,7 @@ WitcheryStartup.riteFactories(event => {
 Contexto `ctx`: `target` (el jugador), `strength` (fuerza actual), `age` (ticks desde que se aplicó).
 
 ```js
-WitcheryStartup.curses(event => {
+EnchantedStartup.curses(event => {
     //hace una maldicion de fuerza maxima 3 que avisa al aplicarse y al quitarse, y da Lentitud (nivel = fuerza - 1) cada 40 ticks
     event.create('kubejs:heavy_feet')
         .maxStrength(3)
@@ -614,7 +614,7 @@ WitcheryStartup.curses(event => {
 })
 ```
 
-#### Familiares (`WitcheryStartup.familiars`)
+#### Familiares (`EnchantedStartup.familiars`)
 
 `event.create(id, entidadOrigen, entidadFamiliar).copy((from, familiar) => ...)`
 
@@ -628,7 +628,7 @@ WitcheryStartup.curses(event => {
 Se usa con un rito `bindFamiliar`.
 
 ```js
-WitcheryStartup.familiars(event => {
+EnchantedStartup.familiars(event => {
     //hace un familiar que convierte un minecraft:parrot en otro minecraft:parrot con el nombre Familiar
     event.create('kubejs:parrot_familiar', 'minecraft:parrot', 'minecraft:parrot')
         .copy((from, familiar) => {
@@ -1938,7 +1938,7 @@ Es verdadera solo si se cumplen **todas** estas cosas:
 
 ### Usé un evento y KubeJS dice que no existe
 
-Cada módulo de compatibilidad solo se registra si el mod correspondiente está instalado **y** su interruptor está activo (`compat.kubejs.enabled` y `compat.kubejs.modules.<mod>`). Si falta el mod, objetos como `WitcheryEvents`, `ThaumaturgeEvents`, `GeneratorGalore` o `event.recipes.ae2` no existen. También salen errores del tipo `Serializer for type X is not found` cuando una receta apunta a un mod que no está instalado.
+Cada módulo de compatibilidad solo se registra si el mod correspondiente está instalado **y** su interruptor está activo (`compat.kubejs.enabled` y `compat.kubejs.modules.<mod>`). Si falta el mod, objetos como `EnchantedEvents`, `ThaumaturgeEvents`, `GeneratorGalore` o `event.recipes.ae2` no existen. También salen errores del tipo `Serializer for type X is not found` cuando una receta apunta a un mod que no está instalado.
 
 ### El cultivo `elevatium_ingot` no encuentra su objeto
 
@@ -1964,7 +1964,7 @@ También para `arcane_key_gold`. Son recetas del propio Thaumaturge, cuyo result
 
 ### ¿En qué namespace van los ritos?
 
-Los ritos que añade el propio mod UMC (familiares, viaje espiritual, nigromancia, purificación) están en el namespace `enchanted`. Los que creas tú con `WitcheryEvents.rites` usan el namespace que pongas (`kubejs:` si no escribes ninguno), y se guardan en `data/<namespace>/enchanted/circle_magic/rite/`. Las tizas y formas sin namespace se leen como `enchanted:`.
+Los ritos que añade el propio mod UMC (familiares, viaje espiritual, nigromancia, purificación) están en el namespace `enchanted`. Los que creas tú con `EnchantedEvents.rites` usan el namespace que pongas (`kubejs:` si no escribes ninguno), y se guardan en `data/<namespace>/enchanted/circle_magic/rite/`. Las tizas y formas sin namespace se leen como `enchanted:`.
 
 ### La conversión de Create no hace nada en el juego
 
